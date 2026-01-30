@@ -1,0 +1,19 @@
+
+services:
+  icecast:
+    image: moul/icecast
+    container_name: icecast
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./icecast/icecast.xml:/etc/icecast2/icecast.xml:ro
+    restart: unless-stopped
+
+  streamer:
+    build: ./streamer
+    container_name: streamer
+    depends_on:
+      - icecast
+    volumes:
+      - ./streamer/source:/app/source:ro
+    restart: unless-stopped
