@@ -38,6 +38,7 @@ source/        # Put your MP3 files here (not included in Git)
 ### 1. Clone the repository
 
 git clone https://github.com/papete27/radio-docker
+
 cd radio-docker
 
 
@@ -105,5 +106,6 @@ This project uses the following open‑source components:
   https://ffmpeg.org/
 
 Special thanks to the open‑source community for providing the tools that make this project possible.
+
 
 
