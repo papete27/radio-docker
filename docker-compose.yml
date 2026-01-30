@@ -16,4 +16,6 @@ services:
       - icecast
     volumes:
       - ./streamer/source:/app/source:ro
+    environment:
+      - ICECAST_SOURCE_PASSWORD=streamer123
     restart: unless-stopped

@@ -38,7 +38,6 @@ source/        # Put your MP3 files here (not included in Git)
 ### 1. Clone the repository
 
 git clone https://github.com/papete27/radio-docker
-
 cd radio-docker
 
 
@@ -47,16 +46,31 @@ cd radio-docker
 Place them inside:
 streamer/source/
 
-### 3. Build the streamer image
+### 3. Configure passwords
+
+The Icecast passwords are defined in:
+icecast/icecast.xml
+
+<source-password>streamer123</source-password>
+<admin-password>admin123</admin-password>
+
+The streamer must use the same source password, configured in docker-compose.yml:
+
+streamer:
+  environment:
+    ICECAST_SOURCE_PASSWORD: streamer123
+
+
+### 4. Build the streamer image
 
 docker compose build
 
 
-### 4. Start the radio
+### 5. Start the radio
 
 docker compose up -d
 
-### 5. Listen to the stream
+### 6. Listen to the stream
 
 Open:
 http://localhost:8001/radio
@@ -106,6 +120,4 @@ This project uses the following open‑source components:
   https://ffmpeg.org/
 
 Special thanks to the open‑source community for providing the tools that make this project possible.
-
-
 

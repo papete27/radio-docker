@@ -9,7 +9,7 @@ PLAYLIST_FILE = "playlist.txt"
 ICECAST_HOST = "icecast"
 ICECAST_PORT = 8000
 ICECAST_MOUNT = "radio"
-ICECAST_SOURCE_PASSWORD = "hackme"
+ICECAST_SOURCE_PASSWORD = os.getenv("ICECAST_SOURCE_PASSWORD")
 
 def build_playlist():
     files = [
